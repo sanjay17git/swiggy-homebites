@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HomeBites | Campus meals</title>
+    <style>
+        :root {
+            --food-image: url("/images/food-atlas.webp");
+            --ink: #202c26;
+            --muted: #64736b;
+            --green: #235841;
+            --light: #eaf3ed;
+            --orange: #ed7037;
+            --line: #e3e7e2;
+            --paper: #fbfcfa;
+            --white: #fff;
+            --shadow: 0 8px 26px #203c2710
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 15px
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer;
+            color: inherit
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: .5
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #ed703780;
+            outline-offset: 2px
+        }
+
+        button {
+            border: 0;
+            background: none
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            line-height: 1.08;
+            letter-spacing: -.045em
+        }
+
+        h2 {
+            font-size: 1.55rem;
+            letter-spacing: -.035em
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            letter-spacing: -.015em
+        }
+
+        p {
+            line-height: 1.55
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .tiny {
+            font-size: 12px
+        }
+
+        .small {
+            font-size: 14px
+        }
+
+        .heavy {
+            font-weight: 750
+        }
+
+        .shell {
+            max-width: 1600px;
+            margin: auto;
+            padding: 0 clamp(18px, 3.5vw, 56px)
+        }
+
+        .top {
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 20
+        }
+
+        .top-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            gap: 26px
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 850;
+            letter-spacing: -1.4px;
+            color: var(--green);
+            white-space: nowrap;
+            padding: 0
+        }
+
+        .brand i {
+            font-style: normal;
+            color: var(--orange)
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
+            text-align: left;
+            border-left: 1px solid var(--line);
+            padding-left: 20px
+        }
+
+        .location b {
+            display: block;
+            font-size: 14px
+        }
+
+        .location small {
+            display: block;
+            color: var(--muted)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto
+        }
+
+        .nav button,
+        .link {
+            padding: 10px 12px;
+            border-radius: 9px;
+            font-weight: 650;
+            white-space: nowrap
+        }
+
+        .nav button:hover,
+        .link:hover {
+            background: var(--light)
+        }
+
+        .nav .active {
+            color: var(--green);
+            background: var(--light)
+        }
+
+        .primary {
+            background: var(--green);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 750;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px
+        }
+
+        .primary:hover {
+            background: #184b35
+        }
+
+        .outline {
+            border: 1px solid var(--line);
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: 650
+        }
+
+        .outline:hover {
+            border-color: var(--green)
+        }
+
+        .cart-btn {
+            background: var(--orange) !important;
+            color: #fff !important
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 750;
+            background: var(--light);
+            color: var(--green)
+        }
+
+        .badge.orange {
+            background: #fff0e6;
+            color: #a84718
+        }
+
+        .badge.red {
+            background: #fce8e4;
+            color: #a3392c
+        }
+
+        .hero {
+            margin: 25px 0 26px;
+            background: #e7eecf;
+            border-radius: 22px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            overflow: hidden;
+            min-height: 300px
+        }
+
+        .hero-copy {
+            padding: clamp(24px, 3vw, 38px);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 12px
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--green)
+        }
+
+        .hero p {
+            max-width: 480px;
+            color: #506452;
+            font-size: 16px
+        }
+
+        .hero-image {
+            position: relative;
+            background: #d0b99a;
+            min-height: 260px
+        }
+
+        .hero-image .photo {
+            height: 100%;
+            position: absolute;
+            inset: 0
+        }
+
+        .hero-image:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #e7eecf33, transparent 30%)
+        }
+
+        .hero-note {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: #ffffffef;
+            padding: 12px 15px;
+            border-radius: 13px;
+            z-index: 1;
+            box-shadow: var(--shadow)
+        }
+
+        .searchline {
+            display: flex;
+            gap: 12px;
+            margin: 16px 0
+        }
+
+        .searchbox {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #cfd9d0;
+            background: white;
+            border-radius: 12px;
+            padding: 0 16px;
+            flex: 1
+        }
+
+        .searchbox input {
+            width: 100%;
+            border: 0;
+            background: none;
+            min-width: 0;
+            padding: 16px 0;
+            outline: none
+        }
+
+        .searchbox input:focus-visible {
+            outline: none
+        }
+
+        .searchbox span {
+            font-size: 21px;
+            color: var(--green)
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 26px
+        }
+
+        .chip {
+            border: 1px solid var(--line);
+            padding: 9px 13px;
+            background: white;
+            border-radius: 100px;
+            font-weight: 650;
+            font-size: 14px
+        }
+
+        .chip.on {
+            background: var(--green);
+            color: #fff;
+            border-color: var(--green)
+        }
+
+        .select {
+            border: 1px solid var(--line);
+            border-radius: 100px;
+            background: white;
+            padding: 9px 12px;
+            font-size: 14px;
+            color: var(--ink)
+        }
+
+        .section-head {
+            margin: 24px 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px
+        }
+
+        .section-head .muted {
+            margin-top: 4px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px #203c2707
+        }
+
+        .kitchen {
+            cursor: pointer;
+            transition: transform .18s, box-shadow .18s;
+            position: relative;
+            text-align: left;
+            padding: 0;
+            width: 100%
+        }
+
+        .kitchen:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow)
+        }
+
+        .photo {
+            background-image: var(--food-image);
+            background-size: 400% 300%;
+            background-repeat: no-repeat;
+            background-color: #d9c8a4;
+            display: block
+        }
+
+        .card-photo {
+            aspect-ratio: 1.57;
+            position: relative
+        }
+
+        .card-photo .badge {
+            position: absolute;
+            top: 11px;
+            left: 11px;
+            background: #fffffff2
+        }
+
+        .card-photo .price-tag {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            padding: 6px 9px;
+            background: #202c26e8;
+            color: white;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .card-body {
+            padding: 14px;
+            display: grid;
+            gap: 8px
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap
+        }
+
+        .between {
+            justify-content: space-between
+        }
+
+        .rating {
+            color: var(--green);
+            font-weight: 800;
+            white-space: nowrap
+        }
+
+        .card-body p {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .offer-line {
+            padding: 9px 0 0;
+            border-top: 1px solid var(--line);
+            color: #aa4f24;
+            font-weight: 700;
+            font-size: 13px;
+            min-height: 30px
+        }
+
+        .meal-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px
+        }
+
+        .meal-card {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: white;
+            border: 1px solid var(--line);
+            padding: 10px;
+            border-radius: 14px;
+            text-align: left;
+            min-width: 0
+        }
+
+        .meal-card .photo {
+            height: 72px;
+            width: 84px;
+            border-radius: 10px;
+            flex-shrink: 0
+        }
+
+        .meal-card h3 {
+            font-size: 14px
+        }
+
+        .meal-card p {
+            font-size: 12px;
+            margin-top: 3px
+        }
+
+        .offer-banner {
+            background: #fdf0e6;
+            border: 1px solid #f2d6bd;
+            border-radius: 16px;
+            margin: 26px 0;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding: 18px 22px
+        }
+
+        .offer-banner .symbol {
+            font-size: 28px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 12px
+        }
+
+        .offer-banner button {
+            margin-left: auto
+        }
+
+        .footer {
+            margin-top: 45px;
+            border-top: 1px solid var(--line);
+            padding: 24px 0;
+            color: var(--muted);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .page {
+            padding-top: 25px
+        }
+
+        .back {
+            font-weight: 700;
+            color: var(--green);
+            padding: 9px 0;
+            margin-bottom: 12px
+        }
+
+        .detail-hero {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            min-height: 240px
+        }
+
+        .detail-hero .photo {
+            min-height: 240px
+        }
+
+        .detail-copy {
+            padding: 28px;
+            display: grid;
+            align-content: center;
+            gap: 10px
+        }
+
+        .detail-copy h1 {
+            font-size: 2.3rem
+        }
+
+        .days {
+            display: flex;
+            gap: 8px;
+            overflow: auto;
+            padding: 5px 0 12px
+        }
+
+        .day {
+            flex: 1;
+            min-width: 92px;
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 11px
+        }
+
+        .day b {
+            display: block
+        }
+
+        .day.active {
+            border-color: var(--green);
+            background: var(--light);
+            color: var(--green)
+        }
+
+        .day small {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .day.closed {
+            background: #f5f2ef
+        }
+
+        .menu-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+            gap: 20px;
+            align-items: start
+        }
+
+        .dish {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            padding: 17px;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            margin-bottom: 12px
+        }
+
+        .dish-info {
+            flex: 1;
+            min-width: 0;
+            display: grid;
+            gap: 7px
+        }
+
+        .dish-img {
+            width: 130px;
+            height: 105px;
+            border-radius: 12px
+        }
+
+        .dish .desc {
+            font-size: 14px;
+            color: var(--muted)
+        }
+
+        .veg-dot {
+            width: 15px;
+            height: 15px;
+            border: 1px solid #22844b;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 3px
+        }
+
+        .veg-dot:before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: #22844b;
+            border-radius: 50%
+        }
+
+        .veg-dot.non {
+            border-color: #b63a2e
+        }
+
+        .veg-dot.non:before {
+            background: #b63a2e
+        }
+
+        .add {
+            padding: 9px 19px;
+            background: #fff;
+            border: 1px solid var(--green);
+            color: var(--green);
+            font-weight: 800;
+            border-radius: 9px
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: white;
+            padding: 20px;
+            box-shadow: var(--shadow)
+        }
+
+        .panel h3 {
+            margin-bottom: 10px
+        }
+
+        .panel p {
+            margin-bottom: 9px
+        }
+
+        .review {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .review:last-child {
+            border-bottom: 0
+        }
+
+        .review p {
+            font-size: 14px;
+            margin: 6px 0
+        }
+
+        .empty {
+            padding: 34px;
+            text-align: center;
+            background: white;
+            border: 1px dashed #cad5cb;
+            border-radius: 14px;
+            color: var(--muted)
+        }
+
+        .notice {
+            padding: 14px;
+            border-radius: 10px;
+            background: #fff0e6;
+            color: #894b21;
+            margin: 12px 0
+        }
+
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: #182b23a0;
+            z-index: 50;
+            display: grid;
+            place-items: center;
+            padding: 18px;
+            backdrop-filter: blur(3px)
+        }
+
+        .modal {
+            background: white;
+            width: min(100%, 500px);
+            max-height: 90vh;
+            overflow: auto;
+            border-radius: 20px;
+            box-shadow: 0 25px 90px #142c2150;
+            padding: 22px
+        }
+
+        .modal.wide {
+            width: min(100%, 680px)
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 18px
+        }
+
+        .x {
+            font-size: 24px;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            background: #f1f4f0;
+            line-height: 1
+        }
+
+        .modal .photo {
+            height: 160px;
+            border-radius: 12px;
+            margin-bottom: 16px
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+            margin: 13px 0
+        }
+
+        .field label {
+            font-weight: 680;
+            font-size: 14px
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            padding: 12px;
+            border: 1px solid #cfd8cf;
+            border-radius: 9px;
+            background: white;
+            color: var(--ink);
+            width: 100%
+        }
+
+        .full {
+            width: 100%;
+            margin-top: 12px
+        }
+
+        .qty {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 4px
+        }
+
+        .qty button {
+            height: 34px;
+            width: 34px;
+            border-radius: 6px;
+            background: var(--light);
+            color: var(--green);
+            font-weight: 800;
+            font-size: 18px
+        }
+
+        .cart-row {
+            padding: 13px 0;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .cost {
+            display: grid;
+            gap: 9px;
+            margin: 18px 0
+        }
+
+        .cost .row {
+            justify-content: space-between
+        }
+
+        .cost .total {
+            border-top: 1px solid var(--line);
+            padding-top: 12px;
+            font-size: 18px;
+            font-weight: 800
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: white;
+            z-index: 90;
+            padding: 13px 20px;
+            border-radius: 11px;
+            box-shadow: var(--shadow);
+            max-width: 90%;
+            text-align: center
+        }
+
+        .dashboard {
+            display: grid;
+            gap: 18px
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px
+        }
+
+        .metric {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 19px
+        }
+
+        .metric strong {
+            font-size: 27px;
+            display: block;
+            margin-top: 8px;
+            color: var(--green)
+        }
+
+        .dash-cols {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 18px
+        }
+
+        .table {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap
+        }
+
+        th,
+        td {
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+            padding: 12px 10px;
+            font-size: 14px
+        }
+
+        th {
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .04em
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0
+        }
+
+        .timeline {
+            display: flex;
+            gap: 5px;
+            margin: 14px 0
+        }
+
+        .step {
+            flex: 1;
+            border-top: 4px solid #e0e6e0;
+            padding-top: 7px;
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .step.done {
+            border-color: var(--green);
+            color: var(--green);
+            font-weight: 700
+        }
+
+        .plan-card {
+            padding: 20px;
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 15px;
+            margin: 12px 0
+        }
+
+        .role-choice {
+            display: grid;
+            gap: 10px
+        }
+
+        .role-choice button {
+            text-align: left;
+            padding: 15px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: white
+        }
+
+        .role-choice .selected {
+            border-color: var(--green);
+            background: var(--light)
+        }
+
+        .hide {
+            display: none !important
+        }
+
+        @media(max-width:1100px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .meal-strip {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .top-inner {
+                gap: 14px
+            }
+
+            .location {
+                padding-left: 12px
+            }
+
+            .nav button {
+                padding: 10px 8px
+            }
+
+            .hero {
+                min-height: 260px
+            }
+        }
+
+        @media(max-width:780px) {
+            .top-inner {
+                flex-wrap: wrap;
+                padding-top: 12px;
+                padding-bottom: 10px;
+                gap: 12px;
+                min-height: auto
+            }
+
+            .nav {
+                width: 100%;
+                margin-left: 0;
+                overflow: auto;
+                justify-content: space-between
+            }
+
+            .nav button {
+                font-size: 13px
+            }
+
+            .location {
+                margin-left: auto;
+                border: 0
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto
+            }
+
+            .hero-copy {
+                padding: 27px
+            }
+
+            .hero-image {
+                min-height: 190px
+            }
+
+            .hero-note {
+                font-size: 12px;
+                right: 10px;
+                bottom: 10px
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px
+            }
+
+            .card-body {
+                padding: 10px
+            }
+
+            .card-body h3 {
+                font-size: 15px
+            }
+
+            .menu-layout,
+            .detail-hero,
+            .dash-cols {
+                grid-template-columns: 1fr
+            }
+
+            .detail-hero .photo {
+                min-height: 180px
+            }
+
+            .detail-copy {
+                padding: 20px
+            }
+
+            .detail-copy h1 {
+                font-size: 1.8rem
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .offer-banner {
+                padding: 14px;
+                flex-wrap: wrap
+            }
+
+            .offer-banner button {
+                margin-left: 0
+            }
+
+            .dish {
+                gap: 10px;
+                padding: 12px
+            }
+
+            .dish-img {
+                width: 95px;
+                height: 85px
+            }
+
+            .dish .desc {
+                font-size: 12px
+            }
+
+            .meal-card .photo {
+                width: 57px;
+                height: 62px
+            }
+
+            .meal-card {
+                gap: 8px
+            }
+
+            .meal-card h3 {
+                font-size: 13px
+            }
+
+            .section-head h2 {
+                font-size: 1.3rem
+            }
+
+            .section-head .muted {
+                font-size: 13px
+            }
+
+            .select {
+                max-width: 150px
+            }
+        }
+
+        @media(max-width:400px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .meal-strip {
+                grid-template-columns: 1fr
+            }
+
+            .location small {
+                font-size: 11px
+            }
+
+            .nav button {
+                font-size: 12px;
+                padding: 9px 6px
+            }
+
+            .dish-img {
+                width: 74px;
+                height: 78px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="shell top-inner" id="header"></div>
+    </header>
+    <main class="shell" id="app"></main>
+    <div id="overlay"></div>
+    <div id="toast"></div>
+    <script>
+        const $ = s => document.querySelector(s), money = n => '₹' + Math.round(n).toLocaleString('en-IN'), days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], longDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        const today = new Date(), todayIndex = (today.getDay() + 6) % 7;
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const dishes = [
+            [101, 'Homestyle thali', 89, 'veg', 'Lunch', 0, 4.8, 58, 'Rice, sambar, dal, seasonal poriyal and curd'],
+            [102, 'Idli & sambar', 45, 'veg', 'Breakfast', 1, 4.6, 43, '3 soft idlis with sambar and coconut chutney'],
+            [103, 'Chicken curry & roti', 119, 'non', 'Dinner', 2, 4.7, 35, 'Slow-cooked chicken curry with two fresh rotis'],
+            [104, 'Sambar rice & poriyal', 65, 'veg', 'Lunch', 3, 4.5, 29, 'Comforting sambar rice and seasonal vegetable'],
+            [201, 'Sambar rice & poriyal', 60, 'veg', 'Lunch', 3, 4.6, 46, 'South Indian sambar rice with vegetable side'],
+            [202, 'Ven pongal', 50, 'veg', 'Breakfast', 4, 4.8, 31, 'Ghee pongal with pepper, sambar and chutney'],
+            [203, 'Vegetable fried rice', 75, 'veg', 'Dinner', 5, 4.3, 24, 'Home-style fried rice with fresh vegetables'],
+            [301, 'Dal chawal & chapati', 80, 'veg', 'Lunch', 6, 4.4, 15, 'Yellow dal, steamed rice and two chapatis'],
+            [302, 'Mutton biryani', 139, 'non', 'Dinner', 7, 4.5, 21, 'Small portion biryani with raita'],
+            [401, 'Kerala sadya meal', 105, 'veg', 'Lunch', 8, 4.7, 42, 'Rice, avial, thoran, sambar and pickle'],
+            [402, 'Fish curry meal', 129, 'non', 'Lunch', 9, 4.6, 33, 'Kerala-style fish curry, rice and vegetables'],
+            [403, 'Appam & stew', 55, 'veg', 'Breakfast', 10, 4.8, 28, 'Two appams with creamy vegetable stew'],
+            [501, 'Paneer & chapati', 85, 'veg', 'Dinner', 11, 4.6, 29, 'Soft paneer curry and two chapatis'],
+            [502, 'Dal rice bowl', 69, 'veg', 'Lunch', 6, 4.5, 37, 'Yellow dal, rice, pickle and salad'],
+            [503, 'Masala idli', 49, 'veg', 'Breakfast', 1, 4.4, 18, 'Four tossed mini idlis with chutney'], [204, 'Curd rice & pickle', 65, 'veg', 'Lunch', 3, 4.5, 18, 'Cool curd rice with pickle and vegetables'], [404, 'Kerala vegetable curry rice', 85, 'veg', 'Lunch', 8, 4.6, 20, 'Coconut vegetable curry, rice and thoran'], [504, 'Rajma rice bowl', 79, 'veg', 'Lunch', 6, 4.7, 21, 'Rajma curry with steamed rice and salad']
+        ].map(([id, name, price, type, meal, img, rating, count, desc]) => ({ id, name, price, type, meal, img, rating, count, desc, capacity: 20 }));
+        const baseK = [
+            { id: 1, name: "Sharma Amma's Kitchen", area: "Peelamedu", cuisine: "South Indian", rating: 4.7, count: 186, img: 0, time: "25–35 min", distance: "1.2 km", offer: "₹15 off on ₹149", chef: "Sharma Amma", bio: "Freshly prepared family recipes, balanced portions and a changing lunch menu.", verified: true, closed: [6], ids: [101, 102, 103, 104] },
+            { id: 2, name: "Lakshmi's Tiffin Box", area: "Saibaba Colony", cuisine: "Tamil", rating: 4.5, count: 97, img: 3, time: "30–40 min", distance: "2.4 km", offer: "Earn 2× points", chef: "Lakshmi", bio: "Traditional Tamil breakfasts and affordable everyday tiffin meals.", verified: true, closed: [], ids: [201, 202, 203, 204] },
+            { id: 4, name: "Kerala Home Meals", area: "Singanallur", cuisine: "Kerala", rating: 4.6, count: 124, img: 8, time: "35–45 min", distance: "3 km", offer: "₹15 off on ₹149", chef: "Anjali", bio: "Authentic Kerala recipes and hearty home-style meals.", verified: true, closed: [2], ids: [401, 402, 403, 404] },
+            { id: 5, name: "Meera's Campus Kitchen", area: "Peelamedu", cuisine: "North Indian", rating: 4.5, count: 82, img: 11, time: "20–30 min", distance: "0.8 km", offer: "Free campus pickup", chef: "Meera", bio: "Budget-friendly lunch bowls and comforting chapati meals near campus.", verified: true, closed: [5, 6], ids: [501, 502, 503, 504] },
+            { id: 3, name: "Ghar Ka Khana by Meena", area: "Vadavalli", cuisine: "North Indian", rating: 4.2, count: 41, img: 7, time: "40–50 min", distance: "4 km", offer: "", chef: "Meena", bio: "North Indian comfort meals.", verified: false, closed: [6], ids: [301, 302] }
+        ];
+        const init = { kitchens: baseK, dishes, cart: [], orders: [], plans: [], points: 120, reviews: [], session: null, location: 'Peelamedu campus', reward: false, menus: {}, nextOrder: 1001 };
+        let S; try { S = JSON.parse(localStorage.getItem('homebites_v4')) || structuredClone(init) } catch { S = structuredClone(init) }
+        function save() { localStorage.setItem('homebites_v4', JSON.stringify(S)) }
+        let page = 'home', kid = 1, day = todayIndex, filter = { q: '', area: 'All areas', diet: 'Any diet', meal: 'All meals', budget: 'Any budget', sort: 'Recommended', open: false }, modalQty = 1, loginRole = 'customer', dashDay = todayIndex;
+        const K = id => S.kitchens.find(k => k.id == id), D = id => S.dishes.find(d => d.id == id), owner = d => S.kitchens.find(k => k.ids.includes(d.id));
+        const photo = (i, cls = '') => '<div class="photo ' + cls + '" style="background-position:' + ((i % 4) * 100 / 3) + '% ' + (Math.floor(i / 4) * 50) + '%" role="img" aria-label="Illustrative home-cooked Indian meal"></div>';
+        const rating = (type, id, defaultRating, defaultCount) => { let r = S.reviews.filter(x => x.type === type && x.id === id); return { val: ((defaultRating * defaultCount + r.reduce((a, b) => a + b.rating, 0)) / (defaultCount + r.length)).toFixed(1), count: defaultCount + r.length } };
+        const kr = k => rating('kitchen', k.id, k.rating, k.count), dr = d => rating('dish', d.id, d.rating, d.count);
+        const isClosed = (k, d = day) => k.closed.includes(d);
+        function dayMenu(k, d) { let key = k.id + '-' + d; if (S.menus[key]) return S.menus[key].map(D).filter(Boolean); return k.ids.map(D).filter(Boolean).filter((x, i) => k.ids.length <= 3 || i !== ((d + 2) % k.ids.length)) }
+        function available(d, k, date) { let sold = S.orders.filter(o => o.kid === k.id && o.day === date && o.status !== 'Cancelled').flatMap(o => o.items).filter(i => i.id === d.id).reduce((a, i) => a + i.qty, 0); return Math.max(0, d.capacity - sold) }
+        function closeModal() { $('#overlay').innerHTML = '' } function modal(title, body, wide = false) { $('#overlay').innerHTML = '<div class="modal-bg" onclick="if(event.target===this)closeModal()"><section role="dialog" aria-modal="true" aria-label="' + esc(title) + '" class="modal ' + (wide ? 'wide' : '') + '"><div class="modal-head"><h2>' + esc(title) + '</h2><button class="x" aria-label="Close" onclick="closeModal()">×</button></div>' + body + '</section></div>' }
+        function toast(msg) { $('#toast').innerHTML = '<div class="toast">' + esc(msg) + '</div>'; clearTimeout(window.tTimer); window.tTimer = setTimeout(() => $('#toast').innerHTML = '', 2800) }
+        function navigate(p, id) { page = p; if (id) { kid = Number(id); day = todayIndex } closeModal(); render(); window.scrollTo({ top: 0, behavior: 'instant' }); location.hash = p + (p === 'kitchen' ? '/' + kid : '') }
+        function customer() { return !S.session || S.session.role === 'customer' }
+        function header() { let n = S.cart.reduce((a, x) => a + x.qty, 0); $('#header').innerHTML = '<button class="brand" onclick="navigate(\'' + (customer() ? 'home' : 'dashboard') + '\')">Home<i>Bites</i></button>' + (customer() ? '<button class="location" onclick="locationModal()"><span style="font-size:21px">⌖</span><span><small>Delivering to</small><b>' + esc(S.location) + ' ▾</b></span></button><nav class="nav"><button class="' + (page === 'home' ? 'active' : '') + '" onclick="navigate(\'home\')">Discover</button><button class="' + (page === 'plans' ? 'active' : '') + '" onclick="navigate(\'plans\')">Meal plans</button><button onclick="navigate(\'rewards\')">Rewards</button><button onclick="navigate(\'orders\')">Orders</button><button onclick="account()">' + (S.session ? 'Account' : 'Sign in') + '</button><button class="cart-btn" onclick="cartModal()">Bag (' + n + ')</button></nav>' : '<nav class="nav"><span class="badge">' + (S.session.role === 'cook' ? 'Cook workspace' : 'Admin workspace') + '</span><button onclick="account()">Account</button><button onclick="logout()">Sign out</button></nav>') }
+        function footer() { return '<footer class="footer"><span>HomeBites · Food for Thought 2.0 concept prototype</span><span>Demo data · Not an official Swiggy product</span></footer>' }
+        function render() { header(); if (!customer()) page = 'dashboard'; let view = { home: home, kitchen: detail, plans: plans, orders: orders, rewards: rewards, dashboard: dashboard }[page] || home; $('#app').innerHTML = view() + footer() }
+        const opt = (a, sel) => a.map(x => '<option ' + (x === sel ? 'selected' : '') + '>' + esc(x) + '</option>').join('');
+        function searchChange(v) { filter.q = v; renderResults() } function setFilter(key, val) { filter[key] = val; renderResults() } function resetFilters() { filter = { q: '', area: 'All areas', diet: 'Any diet', meal: 'All meals', budget: 'Any budget', sort: 'Recommended', open: false }; render() }
+        function home() { return '<section class="hero"><div class="hero-copy"><span class="badge">Meals from ₹45</span><h1>Home food.<br><em>Closer than ever.</em></h1><p>Discover trusted local cooks, affordable everyday meals and flexible weekly plans near your campus.</p><button class="primary" onclick="document.getElementById(\'discover\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">Explore today&rsquo;s meals</button></div><div class="hero-image">' + photo(0) + '<div class="hero-note"><b>Made in small batches</b><br><span class="muted small">Fresh menus, everyday</span></div></div></section><div id="discover" style="scroll-margin-top:95px"><div class="section-head"><div><h2>Find your next meal</h2><p class="muted">Home kitchens around Coimbatore</p></div><span class="badge">Sample campus cluster</span></div><div class="searchline"><label class="searchbox"><span>⌕</span><input id="search" value="' + esc(filter.q) + '" placeholder="Search for a dish, kitchen or cuisine" oninput="searchChange(this.value)" aria-label="Search dishes and kitchens"></label><button class="outline" onclick="resetFilters()">Reset</button></div><div class="filters"><select class="select" aria-label="Area" onchange="setFilter(\'area\',this.value)">' + opt(['All areas', 'Peelamedu', 'Saibaba Colony', 'Singanallur', 'Vadavalli'], filter.area) + '</select><select class="select" aria-label="Diet" onchange="setFilter(\'diet\',this.value)">' + opt(['Any diet', 'Vegetarian', 'Non-veg'], filter.diet) + '</select><select class="select" aria-label="Meal type" onchange="setFilter(\'meal\',this.value)">' + opt(['All meals', 'Breakfast', 'Lunch', 'Dinner'], filter.meal) + '</select><select class="select" aria-label="Budget" onchange="setFilter(\'budget\',this.value)">' + opt(['Any budget', 'Under ₹80', 'Under ₹100'], filter.budget) + '</select><select class="select" aria-label="Sort and rating" onchange="setFilter(\'sort\',this.value)">' + opt(['Recommended', 'Top rated', 'Price low to high'], filter.sort) + '</select><label class="chip"><input type="checkbox" ' + (filter.open ? 'checked' : '') + ' onchange="setFilter(\'open\',this.checked)"> Open today</label></div><div id="results">' + resultHTML() + '</div></div><div class="offer-banner"><div class="symbol">✦</div><div><h3>Campus rewards, for everyday meals</h3><p class="small muted">Earn points on every completed order. Redeem 100 points for ₹10 off.</p></div><button class="outline" onclick="navigate(\'rewards\')">View rewards</button></div><div class="section-head"><div><h2>Popular meals under ₹90</h2><p class="muted">Fresh favourites for a student budget</p></div></div><div class="meal-strip">' + S.kitchens.filter(k => k.verified && !isClosed(k, todayIndex)).flatMap(k => dayMenu(k, todayIndex)).filter(d => d.price <= 90 && available(d, owner(d), todayIndex) > 0).sort((a, b) => dr(b).val - dr(a).val).slice(0, 4).map(d => d.id).map(id => { let d = D(id); return '<button class="meal-card" onclick="openDish(' + id + ',' + todayIndex + ')">' + photo(d.img) + '<div><h3>' + esc(d.name) + '</h3><p class="muted">' + esc(owner(d).name) + '</p><b>' + money(d.price) + '</b> <span class="rating small">★ ' + dr(d).val + '</span></div></button>' }).join('') + '</div>' }
+        function matchDish(d) { return (filter.diet === 'Any diet' || d.type === (filter.diet === 'Vegetarian' ? 'veg' : 'non')) && (filter.meal === 'All meals' || d.meal === filter.meal) && (filter.budget === 'Any budget' || d.price <= Number(filter.budget.replace(/\D/g, ''))) }
+        function resultHTML() { let q = filter.q.trim().toLowerCase(); let ks = S.kitchens.filter(k => k.verified && (filter.area === 'All areas' || k.area === filter.area) && (!filter.open || !isClosed(k, todayIndex)) && dayMenu(k, todayIndex).some(d => matchDish(d) && (q === '' || [k.name, k.area, k.cuisine, d.name, d.desc].join(' ').toLowerCase().includes(q)))); if (filter.sort === 'Top rated') ks.sort((a, b) => kr(b).val - kr(a).val); if (filter.sort === 'Price low to high') ks.sort((a, b) => Math.min(...dayMenu(a, todayIndex).filter(matchDish).map(d => d.price)) - Math.min(...dayMenu(b, todayIndex).filter(matchDish).map(d => d.price))); return '<div class="section-head" style="margin-top:0"><h2>Home kitchens near you</h2><span class="muted small">' + ks.length + ' kitchens</span></div><div class="grid">' + ks.map(k => { let r = kr(k), m = dayMenu(k, todayIndex); return '<button class="card kitchen" onclick="navigate(\'kitchen\',' + k.id + ')"><div class="card-photo">' + photo(k.img, 'card-photo') + '<span class="badge ' + (isClosed(k, todayIndex) ? 'red' : '') + '">' + (isClosed(k, todayIndex) ? 'Closed today' : '✓ Demo verified') + '</span><span class="price-tag">From ' + money(Math.min(...m.map(d => d.price))) + '</span></div><div class="card-body"><div class="row between"><h3>' + esc(k.name) + '</h3><span class="rating">★ ' + r.val + '</span></div><p>' + esc(k.cuisine) + ' · ' + esc(k.area) + '</p><p>' + esc(k.time) + ' · ' + esc(k.distance) + ' · ' + r.count + ' ratings</p><div class="offer-line">' + (k.offer ? '✦ ' + esc(k.offer) : 'Daily rotating menu') + '</div></div></button>' }).join('') + '</div>' + (!ks.length ? '<div class="empty">No kitchens match these filters. Try a different search or reset filters.</div>' : '') + (q && ks.length ? '<div class="section-head"><h2>Matching dishes</h2></div><div class="meal-strip">' + ks.flatMap(k => dayMenu(k, todayIndex).filter(d => matchDish(d) && [d.name, d.desc].join(' ').toLowerCase().includes(q)).map(d => '<button class="meal-card" onclick="openDish(' + d.id + ',' + todayIndex + ')">' + photo(d.img) + '<div><h3>' + esc(d.name) + '</h3><p>' + esc(k.name) + '</p><b>' + money(d.price) + '</b></div></button>')).join('') + '</div>' : '') }
+        function renderResults() {
+            $('#results').innerHTML = resultHTML();
+        }
+        function detail() { let k = K(kid), r = kr(k); if (!k || !k.verified) return '<div class="empty">Kitchen unavailable. <button class="link" onclick="navigate(\'home\')">Discover kitchens</button></div>'; return '<div class="page"><button class="back" onclick="navigate(\'home\')">‹ All kitchens</button><div class="detail-hero">' + photo(k.img) + '<div class="detail-copy"><div class="row"><span class="badge">✓ Demo verified</span><span class="badge ' + (isClosed(k, todayIndex) ? 'red' : '') + '">' + (isClosed(k, todayIndex) ? 'Closed today' : 'Open today') + '</span></div><h1>' + esc(k.name) + '</h1><div class="row"><span class="rating">★ ' + r.val + ' (' + r.count + ' kitchen ratings)</span><span class="muted">' + esc(k.area) + ' · ' + esc(k.distance) + ' · ' + esc(k.time) + '</span></div><p class="muted">' + esc(k.bio) + '</p><div class="row"><span class="badge orange">' + esc(k.offer || 'Home-style meals') + '</span><button class="outline" onclick="planModal(' + k.id + ')">Create weekly meal plan</button></div></div></div><div class="section-head"><div><h2>Daily menu</h2><p class="muted">Choose a day to view meals and availability</p></div></div><div class="days">' + days.map((d, i) => '<button class="day ' + (day === i ? 'active ' : '') + (isClosed(k, i) ? 'closed' : '') + '" onclick="day=' + i + ';render()"><b>' + d + '</b><small>' + (i === todayIndex ? 'Today · ' : '') + (isClosed(k, i) ? 'Closed' : 'Menu') + '</small></button>').join('') + '</div><div class="menu-layout"><section><div class="section-head" style="margin-top:10px"><h2>' + longDays[day] + "'s menu" + '</h2><span class="muted small">' + (day === todayIndex ? 'Order today' : 'Pre-order') + '</span></div>' + (isClosed(k, day) ? '<div class="empty"><h3>Kitchen is closed on ' + longDays[day] + '</h3><p>Choose another day to see available meals.</p><button class="primary full" onclick="openKitchenAlternatives(' + k.id + ',' + day + ')">✦ Find alternative meals</button></div>' : dayMenu(k, day).map(d => { let r = dr(d), left = available(d, k, day); return '<article class="dish"><div class="dish-info"><div class="row"><span class="veg-dot ' + (d.type === 'non' ? 'non' : '') + '"></span><span class="muted tiny">' + d.meal + '</span></div><h3>' + esc(d.name) + '</h3><b>' + money(d.price) + '</b><p class="desc">' + esc(d.desc) + '</p><button class="link" style="padding:0;text-align:left;color:var(--green)" onclick="reviewModal(\'dish\',' + d.id + ')">★ ' + r.val + ' · ' + r.count + ' dish ratings</button><span class="tiny muted">' + left + ' portions available</span></div><div>' + photo(d.img, 'dish-img') + '<button class="add full" onclick="openDish(' + d.id + ',' + day + ')">' + (left ? 'ADD +' : 'Find alternatives') + '</button></div></article>' }).join('')) + '</section><aside class="panel"><h3>About the kitchen</h3><p class="muted small">Cook: ' + esc(k.chef) + '</p><p class="small">Small batches, transparent menus and customer feedback.</p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>Kitchen reviews</h3><div class="row"><span class="rating" style="font-size:22px">★ ' + r.val + '</span><span class="muted small">' + r.count + ' ratings</span></div>' + sampleReviews('kitchen', k.id).slice(0, 2).map(reviewHTML).join('') + '<button class="outline full" onclick="reviewModal(\'kitchen\',' + k.id + ')">See kitchen reviews</button></aside></div></div>' }
+
+        let alternativeContext = null;
+
+        function showMealAlternatives(kitchenId, selectedDay, dishId = null) {
+            if (!customer()) return;
+
+            const originalDish = dishId ? D(dishId) : null;
+
+            alternativeContext = {
+                kitchenId: Number(kitchenId),
+                day: Number(selectedDay),
+                dishId: dishId,
+                budget: originalDish
+                    ? Math.ceil(originalDish.price / 10) * 10
+                    : 100,
+                diet: originalDish ? originalDish.type : "all",
+                meal: originalDish ? originalDish.meal : "Lunch"
+            };
+
+            renderMealAlternatives();
+        }
+
+        function renderMealAlternatives() {
+            const ctx = alternativeContext;
+
+            if (!ctx) return;
+
+            const originalKitchen = K(ctx.kitchenId);
+            const originalDish = ctx.dishId ? D(ctx.dishId) : null;
+
+            const reason = isClosed(originalKitchen, ctx.day)
+                ? "Kitchen closed on " + longDays[ctx.day]
+                : "Your selected meal is unavailable";
+
+            // Find suitable HomeBites alternatives
+            const matches = S.kitchens
+                .filter(k =>
+                    k.verified &&
+                    k.id !== ctx.kitchenId &&
+                    !isClosed(k, ctx.day)
+                )
+                .flatMap(k =>
+                    dayMenu(k, ctx.day)
+                        .filter(d =>
+                            available(d, k, ctx.day) > 0 &&
+                            d.price <= ctx.budget &&
+                            (ctx.diet === "all" || d.type === ctx.diet) &&
+                            (ctx.meal === "All meals" || d.meal === ctx.meal)
+                        )
+                        .map(d => ({
+                            kitchen: k,
+                            dish: d
+                        }))
+                );
+
+            // Prioritize similar dishes, then affordability and rating
+            matches.sort((a, b) => {
+                const aSimilar = originalDish &&
+                    a.dish.name.toLowerCase() ===
+                    originalDish.name.toLowerCase() ? 1 : 0;
+
+                const bSimilar = originalDish &&
+                    b.dish.name.toLowerCase() ===
+                    originalDish.name.toLowerCase() ? 1 : 0;
+
+                return bSimilar - aSimilar ||
+                    a.dish.price - b.dish.price ||
+                    Number(dr(b.dish).val) - Number(dr(a.dish).val);
+            });
+
+            const cards = matches.map(({ kitchen: k, dish: d }) => `
+        <article class="dish">
+            <div class="dish-info">
+
+                <div class="row">
+                    <span class="badge">HomeBites</span>
+                    <span class="veg-dot ${d.type === "non" ? "non" : ""}"></span>
+                </div>
+
+                <h3>${esc(d.name)}</h3>
+
+                <b>${money(d.price)}</b>
+
+                <p class="muted small">${esc(k.name)}</p>
+
+                <p class="tiny muted">
+                    ${esc(k.area)} · ${esc(k.time)}
+                </p>
+
+                <span class="rating small">
+                    ★ ${dr(d).val} Dish rating
+                </span>
+
+                <span class="tiny muted">
+                    ${available(d, k, ctx.day)} portions available
+                </span>
+
+                <button class="primary"
+                    onclick="openDish(${d.id}, ${ctx.day})">
+                    Select meal
+                </button>
+
+            </div>
+
+            ${photo(d.img, "dish-img")}
+
+        </article>
+    `).join("");
+
+            modal("Smart Meal Alternatives", `
+
+        <div class="notice">
+            <b>${esc(originalKitchen.name)}</b>
+            <p>${esc(reason)}</p>
+            ${originalDish
+                    ? `<p>Original meal: ${esc(originalDish.name)}
+                    · ${money(originalDish.price)}</p>`
+                    : ""}
+        </div>
+
+        <p class="muted small">
+            Find available home-cooked meals based on
+            your budget and food preferences.
+        </p>
+
+        <div class="field">
+            <label for="alt-budget">
+                Maximum item budget
+            </label>
+
+            <input id="alt-budget"
+                type="number"
+                min="1"
+                max="10000"
+                value="${ctx.budget}">
+        </div>
+
+        <div class="field">
+            <label for="alt-diet">Food preference</label>
+
+            <select id="alt-diet">
+                <option value="all"
+                    ${ctx.diet === "all" ? "selected" : ""}>
+                    All dishes
+                </option>
+
+                <option value="veg"
+                    ${ctx.diet === "veg" ? "selected" : ""}>
+                    Vegetarian
+                </option>
+
+                <option value="non"
+                    ${ctx.diet === "non" ? "selected" : ""}>
+                    Non-vegetarian
+                </option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="alt-meal">Meal type</label>
+
+            <select id="alt-meal">
+                ${opt(
+                        ["All meals", "Breakfast", "Lunch", "Dinner"],
+                        ctx.meal
+                    )}
+            </select>
+        </div>
+
+        <button class="primary full"
+            onclick="applyAlternativeFilters()">
+            Find matching meals
+        </button>
+
+        <div class="section-head">
+            <h3>Recommended HomeBites meals</h3>
+            <span class="badge">${matches.length} found</span>
+        </div>
+
+        ${matches.length ? cards : `
+            <div class="empty">
+                No matching HomeBites meals are available
+                for this day and budget.
+            </div>
+        `}
+
+        <div class="panel" style="margin-top:18px">
+
+            <span class="badge orange">
+                Powered by Swiggy MCP
+            </span>
+
+            <h3 style="margin-top:12px">
+                Explore live Swiggy alternatives
+            </h3>
+
+            ${ctx.day === todayIndex ? `
+                <p class="muted small">
+                    Discover restaurant dishes using your
+                    selected budget and dietary preference.
+                </p>
+
+                <button class="primary full"
+                    style="background:#fc8019"
+                    onclick="openSwiggyAlternatives()">
+                    Find alternatives on Swiggy
+                </button>
+            ` : `
+                <p class="muted small">
+                    Live Swiggy alternatives are available
+                    only for today. Future availability
+                    cannot be guaranteed.
+                </p>
+            `}
+
+            <p class="tiny muted" style="margin-top:10px">
+                Item prices exclude delivery charges,
+                taxes and optional add-ons.
+            </p>
+
+        </div>
+
+    `, true);
+        }
+
+        function applyAlternativeFilters() {
+            const budget = Number($("#alt-budget").value);
+
+            if (!Number.isFinite(budget) ||
+                budget < 1 || budget > 10000) {
+                toast("Enter a valid budget");
+                return;
+            }
+
+            alternativeContext.budget = budget;
+            alternativeContext.diet = $("#alt-diet").value;
+            alternativeContext.meal = $("#alt-meal").value;
+
+            renderMealAlternatives();
+        }
+
+        function openSwiggyAlternatives() {
+            const ctx = alternativeContext;
+
+            if (!ctx || !customer()) return;
+
+            if (ctx.day !== todayIndex) {
+                toast("Live Swiggy alternatives are for today only");
+                return;
+            }
+
+            const originalDish = ctx.dishId ? D(ctx.dishId) : null;
+
+            const queries = {
+                "Breakfast": "idli dosa breakfast",
+                "Lunch": "thali rice meals",
+                "Dinner": "dinner meals",
+                "All meals": "homestyle meals"
+            };
+
+            const query =
+                originalDish && originalDish.meal === ctx.meal
+                    ? originalDish.name
+                    : queries[ctx.meal] || "meals";
+
+            if (typeof window.openSmartMealFinder !== "function") {
+                toast("Smart Meal Finder is unavailable");
+                return;
+            }
+
+            closeModal();
+
+            window.openSmartMealFinder({
+                query: query,
+                budget: ctx.budget,
+                diet: ctx.diet === "non" ? "nonveg" : ctx.diet
+            });
+        }
+
+        function openKitchenAlternatives(kitchenId, selectedDay) {
+            showMealAlternatives(kitchenId, selectedDay);
+        }
+
+        function locationModal() { modal('Delivery location', '<p class="muted small">Choose an illustrative delivery area.</p><div class="field"><label for="loc">Campus / neighbourhood</label><select id="loc">' + opt(['Peelamedu campus', 'Saibaba Colony', 'Singanallur', 'Vadavalli'], S.location) + '</select></div><button class="primary full" onclick="S.location=$(\'#loc\').value;save();closeModal();render();toast(\'Location updated\')">Confirm location</button>') }
+        function openDish(id, d) { let food = D(id), k = owner(food); if (!k.verified || isClosed(k, d) || !dayMenu(k, d).some(x => x.id === id) || !available(food, k, d)) { showMealAlternatives(k.id, d, id); return } modalQty = 1; let r = dr(food); modal(food.name, photo(food.img) + '<div class="row between"><b style="font-size:21px">' + money(food.price) + '</b><span class="rating">★ ' + r.val + ' · ' + r.count + ' ratings</span></div><p class="muted" style="margin:10px 0">' + esc(food.desc) + '</p><p class="small">' + esc(k.name) + ' · ' + longDays[d] + ' · ' + food.meal + '</p><div class="field"><label>Quantity</label><div class="row between"><div class="qty"><button onclick="quantity(-1,' + food.price + ',' + available(food, k, d) + ')">−</button><b id="mq">1</b><button onclick="quantity(1,' + food.price + ',' + available(food, k, d) + ')">+</button></div><b id="mprice">' + money(food.price) + '</b></div></div><button class="primary full" onclick="addCart(' + id + ',' + d + ')">Add to bag</button>') }
+        function quantity(delta, price, max) { modalQty = Math.min(max, Math.max(1, modalQty + delta)); $('#mq').textContent = modalQty; $('#mprice').textContent = money(modalQty * price) }
+        function addCart(id, d) { let food = D(id), k = owner(food); if (S.cart.length && (S.cart[0].kid !== k.id || S.cart[0].day !== d)) { modal('Start a new bag?', '<p>Your bag contains meals from another kitchen or day. Replace it with this selection?</p><button class="primary full" onclick="S.cart=[];addCart(' + id + ',' + d + ')">Replace bag & add</button><button class="outline full" onclick="closeModal()">Keep current bag</button>'); return } let item = S.cart.find(x => x.id === id); if ((item?.qty || 0) + modalQty > available(food, k, d)) { toast('Not enough portions available'); return } if (item) item.qty += modalQty; else S.cart.push({ id, kid: k.id, day: d, qty: modalQty }); save(); closeModal(); header(); toast(food.name + ' added to your bag') }
+        function cartCost() { let sub = S.cart.reduce((a, x) => a + D(x.id).price * x.qty, 0), k = S.cart.length ? K(S.cart[0].kid) : null, discount = k?.offer.includes('₹15') && sub >= 149 ? 15 : 0, delivery = k?.offer.includes('Free campus pickup') ? 0 : 20, reward = S.reward && S.points >= 100 ? 10 : 0; return { sub, discount, delivery, reward, total: Math.max(0, sub - discount - reward + delivery) } }
+        function cartModal() { if (!S.cart.length) { modal('Your bag', '<div class="empty">Your bag is empty.</div><button class="primary full" onclick="navigate(\'home\')">Discover meals</button>'); return } let k = K(S.cart[0].kid), c = cartCost(); modal('Your bag', '<p class="muted">' + esc(k.name) + ' · ' + longDays[S.cart[0].day] + '</p>' + S.cart.map(x => '<div class="cart-row"><div><b>' + esc(D(x.id).name) + '</b><p class="muted small">' + money(D(x.id).price * x.qty) + '</p></div><div class="qty"><button onclick="cartQty(' + x.id + ',-1)">−</button><b>' + x.qty + '</b><button onclick="cartQty(' + x.id + ',1)">+</button></div></div>').join('') + '<div class="cost"><div class="row"><span>Subtotal</span><b>' + money(c.sub) + '</b></div><div class="row"><span>Delivery / pickup fee</span><b>' + money(c.delivery) + '</b></div><div class="row"><span>Kitchen offer</span><b>−' + money(c.discount) + '</b></div><label class="small"><input type="checkbox" ' + (S.reward ? 'checked' : '') + ' ' + (S.points < 100 ? 'disabled' : '') + ' onchange="S.reward=this.checked;save();cartModal()"> Redeem 100 points for ₹10 off (' + S.points + ' available)</label><div class="row total"><span>Total</span><span>' + money(c.total) + '</span></div></div><button class="primary full" onclick="checkout()">Continue to checkout</button>') }
+        function cartQty(id, delta) { let x = S.cart.find(y => y.id === id); if (delta > 0 && x.qty >= available(D(id), K(x.kid), x.day)) { toast('Portion limit reached'); return } x.qty += delta; if (!x.qty) S.cart = S.cart.filter(y => y.id !== id); save(); header(); cartModal() }
+        function checkout() { if (!S.session) { signIn('customer', true); return } let x = S.cart[0], k = K(x.kid), c = cartCost(); modal('Checkout', '<p class="muted">' + esc(k.name) + ' · ' + longDays[x.day] + '</p><div class="field"><label for="address">Delivery address / collection point</label><input id="address" value="' + esc(S.location) + '" placeholder="Hostel, room or campus gate"></div><div class="field"><label for="slot">Preferred time slot</label><select id="slot"><option>As soon as available</option><option>8:00–9:00 AM</option><option>12:30–1:30 PM</option><option>7:00–8:00 PM</option></select></div><div class="notice small">Simulation only. No real payments or deliveries.</div><div class="cost"><div class="row total"><span>Total payable</span><b>' + money(c.total) + '</b></div></div><button class="primary full" onclick="placeOrder()">Place demo order</button>') }
+        function placeOrder() { let addr = $('#address').value.trim(), slot = $('#slot').value; if (!addr) { toast('Enter delivery address'); return } let x = S.cart[0], k = K(x.kid); if (isClosed(k, x.day) || !k.verified || S.cart.some(i => available(D(i.id), k, x.day) < i.qty || !dayMenu(k, x.day).some(d => d.id === i.id))) { toast('Kitchen or portions no longer available'); return } let c = cartCost(); S.orders.unshift({ id: 'HB' + S.nextOrder++, kid: k.id, day: x.day, items: S.cart.map(i => ({ id: i.id, qty: i.qty, price: D(i.id).price })), total: c.total, status: 'Placed', addr, slot, name: S.session.name, reward: c.reward, earned: 0, created: Date.now() }); if (c.reward) S.points -= 100; S.cart = []; S.reward = false; save(); navigate('orders'); toast('Order placed successfully') }
+        function orderCard(o) { let k = K(o.kid), statuses = ['Placed', 'Accepted', 'Preparing', 'Ready', 'Delivered'], idx = statuses.indexOf(o.status); return '<div class="plan-card"><div class="row between"><div><h3>' + esc(k.name) + '</h3><p class="muted small">' + o.id + ' · ' + longDays[o.day] + ' · ' + esc(o.slot) + '</p></div><span class="badge ' + (o.status === 'Cancelled' ? 'red' : '') + '">' + o.status + '</span></div><p style="margin-top:10px">' + o.items.map(i => esc(D(i.id).name) + ' × ' + i.qty).join(' · ') + '</p><div class="row between"><b>' + money(o.total) + '</b><span class="muted small">' + esc(o.addr) + '</span></div>' + (idx >= 0 ? '<div class="timeline">' + statuses.map((s, i) => '<div class="step ' + (i <= idx ? 'done' : '') + '">' + s + '</div>').join('') + '</div>' : '') + (o.status === 'Placed' ? '<button class="outline" onclick="cancelOrder(\'' + o.id + '\')">Cancel order</button>' : '') + (o.status === 'Delivered' ? '<div class="row"><span class="badge">+' + o.earned + ' points earned</span><button class="outline" onclick="writeReview(\'kitchen\',' + o.kid + ')">Rate kitchen</button>' + o.items.map(i => '<button class="outline" onclick="writeReview(\'dish\',' + i.id + ')">Rate ' + esc(D(i.id).name) + '</button>').join('') + '</div>' : '') + '</div>' }
+        function orders() { return '<div class="page"><div class="section-head"><div><h1>My orders</h1><p class="muted">Track your meals and share feedback after delivery.</p></div></div>' + (S.orders.length ? S.orders.map(orderCard).join('') : '<div class="empty">No orders yet. <button class="link" onclick="navigate(\'home\')">Find a meal</button></div>') + '</div>' }
+        function cancelOrder(id) { let o = S.orders.find(x => x.id === id); if (o.status === 'Placed') { o.status = 'Cancelled'; if (o.reward) S.points += 100; save(); render(); toast('Order cancelled') } }
+        function sampleReviews(type, id) { let seed = type === 'kitchen' ? [{ name: 'Aravind K.', rating: 5, text: 'Food was packed neatly and delivered warm. Reliable for weekday lunches.' }, { name: 'Priya S.', rating: 4, text: 'Great value and friendly cook. I would order again.' }] : [{ name: 'Sneha R.', rating: 5, text: 'Fresh taste and a good portion for the price.' }, { name: 'Vikram T.', rating: 4, text: 'Simple, filling and nicely seasoned.' }]; return [...S.reviews.filter(r => r.type === type && r.id === id).reverse(), ...seed] }
+        function reviewHTML(r) { return '<div class="review"><div class="row between"><b class="small">' + esc(r.name) + '</b><span class="rating small">★ ' + r.rating + '/5</span></div><p class="muted">' + esc(r.text) + '</p></div>' }
+        function reviewModal(type, id) { let obj = type === 'dish' ? D(id) : K(id), r = type === 'dish' ? dr(obj) : kr(obj); modal(type === 'dish' ? 'Dish reviews' : 'Kitchen reviews', '<h3>' + esc(obj.name) + '</h3><p class="rating" style="margin:8px 0">★ ' + r.val + ' · ' + r.count + ' ratings</p><p class="muted small">Sample feedback plus reviews submitted in this demo.</p>' + sampleReviews(type, id).map(reviewHTML).join('') + '<button class="outline full" onclick="writeReview(\'' + type + '\',' + id + ')">Write a review</button>') }
+        function writeReview(type, id) { if (!S.orders.some(o => o.status === 'Delivered' && (type === 'kitchen' ? o.kid === id : o.items.some(i => i.id === id)))) { toast('Reviews are available after a completed demo order'); return } modal('Rate ' + (type === 'dish' ? 'this meal' : 'this kitchen'), '<div class="field"><label for="stars">Overall rating</label><select id="stars"><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Okay</option><option value="2">2 — Poor</option><option value="1">1 — Very poor</option></select></div><div class="field"><label for="review">' + (type === 'dish' ? 'Taste, freshness, portion and value' : 'Reliability, packaging and overall service') + '</label><textarea id="review" rows="4" placeholder="Share your experience"></textarea></div><button class="primary full" onclick="submitReview(\'' + type + '\',' + id + ')">Submit review</button>') }
+        function submitReview(type, id) { let t = $('#review').value.trim(); if (!t) { toast('Add your feedback'); return } S.reviews.push({ type, id, rating: Number($('#stars').value), text: t, name: S.session?.name || 'Student' }); save(); closeModal(); render(); toast('Review submitted') }
+        function account() { if (!S.session) { signIn(); return } modal('Your account', '<h3>' + esc(S.session.name) + '</h3><p class="muted">' + esc(S.session.role) + ' demo account</p><button class="outline full" onclick="logout()">Sign out</button>') }
+        function signIn(role = 'customer', resume = false) { loginRole = role; modal('Sign in to HomeBites', '<p class="muted small">Choose a demo account. No real credentials are required.</p><div class="role-choice" style="margin-top:15px">' + [['customer', 'Student', 'Discover meals, order and earn rewards'], ['cook', 'Home cook', 'Manage your kitchen and orders'], ['admin', 'Administrator', 'Review listings and pilot metrics']].map(([r, t, desc]) => '<button class="' + (role === r ? 'selected' : '') + '" onclick="signIn(\'' + r + '\',' + resume + ')"><b>' + t + '</b><p class="muted small">' + desc + '</p></button>').join('') + '</div><div class="field"><label for="demoName">Display name</label><input id="demoName" value="' + (role === 'customer' ? 'Student' : role === 'cook' ? 'Sharma Amma' : 'Pilot manager') + '"></div>' + (role === 'cook' ? '<div class="field"><label for="cookId">Kitchen account</label><select id="cookId">' + S.kitchens.map(k => '<option value="' + k.id + '">' + esc(k.name) + '</option>').join('') + '</select></div>' : '') + '<button class="primary full" onclick="login(' + resume + ')">Continue as ' + (role === 'customer' ? 'student' : role === 'cook' ? 'home cook' : 'administrator') + '</button><p class="tiny muted" style="margin-top:12px">Role separation is simulated locally, not production authentication.</p>') }
+        function login(resume) { let name = $('#demoName').value.trim() || 'Demo user'; S.session = { role: loginRole, name, kid: loginRole === 'cook' ? Number($('#cookId').value) : null }; save(); closeModal(); if (loginRole === 'customer') { navigate('home'); if (resume && S.cart.length) checkout() } else navigate('dashboard'); toast('Signed in as ' + name) }
+        function logout() { S.session = null; save(); navigate('home'); toast('Signed out') }
+        function plans() { return '<div class="page"><div class="section-head"><div><h1>Weekly meal plans</h1><p class="muted">Plan your weekday lunches and skip days when needed.</p></div></div><div class="offer-banner"><div class="symbol">▦</div><div><h3>Five days of home-style lunches</h3><p class="muted small">10% demo plan discount. Pick a kitchen and available weekdays.</p></div></div><div class="grid">' + S.kitchens.filter(k => k.verified && k.ids.map(D).some(d => d.meal === 'Lunch')).map(k => { let p = k.ids.map(D).filter(d => d.meal === 'Lunch'); return '<div class="card">' + photo(k.img, 'card-photo') + '<div class="card-body"><h3>' + esc(k.name) + '</h3><p>' + esc(k.cuisine) + ' · ' + esc(k.area) + '</p><b>From ' + money(Math.min(...p.map(d => d.price)) * 5 * .9) + ' / 5 lunches</b><button class="primary full" onclick="planModal(' + k.id + ')">Build meal plan</button></div></div>' }).join('') + '</div><div class="section-head"><h2>My subscriptions</h2></div>' + (S.plans.length ? S.plans.map(p => '<div class="plan-card"><div class="row between"><h3>' + esc(K(p.kid).name) + '</h3><span class="badge ' + (p.paused ? 'orange' : '') + '">' + (p.paused ? 'Paused' : 'Active') + '</span></div><p class="muted">' + p.days.map(d => days[d]).join(', ') + ' · ' + esc(p.slot) + ' · ' + money(p.total) + ' / week</p><div class="row" style="margin-top:12px"><button class="outline" onclick="togglePlan(' + p.id + ')">' + (p.paused ? 'Resume' : 'Pause') + '</button><button class="outline" onclick="skipPlan(' + p.id + ')">Manage days</button><button class="outline" onclick="removePlan(' + p.id + ')">Cancel plan</button></div></div>').join('') : '<div class="empty">You do not have an active meal plan.</div>') + '</div>' }
+        function planModal(id) { let k = K(id); modal('Build your weekly plan', '<h3>' + esc(k.name) + '</h3><p class="muted small">Choose weekday lunches. Closed days cannot be selected.</p><div class="field"><label>Meal days</label><div class="row">' + days.map((d, i) => '<label class="chip"><input class="plan-day" type="checkbox" value="' + i + '" ' + (i < 5 && !isClosed(k, i) ? 'checked' : '') + ' ' + (isClosed(k, i) || !dayMenu(k, i).some(x => x.meal === 'Lunch') ? 'disabled' : '') + ' onchange="planQuote(' + id + ')">' + d + (isClosed(k, i) ? ' (closed)' : '') + '</label>').join('') + '</div></div><div class="field"><label for="planSlot">Delivery time</label><select id="planSlot"><option>12:00–1:00 PM</option><option>1:00–2:00 PM</option></select></div><div class="notice" id="planQuote"></div><button class="primary full" onclick="subscribe(' + id + ')">Confirm demo meal plan</button>'); planQuote(id) }
+        function planSelection(k) { let selected = [...document.querySelectorAll('.plan-day:checked')].map(x => Number(x.value)); let total = selected.reduce((sum, d) => sum + Math.min(...dayMenu(k, d).filter(x => x.meal === 'Lunch').map(x => x.price)), 0); return { days: selected, total: Math.round(total * .9) } }
+        function planQuote(id) { let p = planSelection(K(id)); $('#planQuote').textContent = p.days.length + ' lunches · ' + money(p.total) + ' per week after 10% discount (scheduled campus collection)' }
+        function subscribe(id) { if (!S.session) { signIn('customer'); toast('Sign in, then return to meal plans'); return } let p = planSelection(K(id)); if (!p.days.length) { toast('Select at least one available day'); return } S.plans.push({ id: Date.now(), kid: id, days: p.days, total: p.total, slot: $('#planSlot').value, paused: false }); save(); navigate('plans'); toast('Meal plan created') }
+        function togglePlan(id) { let p = S.plans.find(x => x.id === id); p.paused = !p.paused; save(); render(); toast(p.paused ? 'Meal plan paused' : 'Meal plan resumed') }
+        function skipPlan(id) { let p = S.plans.find(x => x.id === id), k = K(p.kid); modal('Manage meal days', '<p class="muted small">Uncheck a day to skip that lunch. Your weekly price is recalculated.</p><div class="field">' + days.map((d, i) => '<label><input class="plan-day" type="checkbox" value="' + i + '" ' + (p.days.includes(i) && !isClosed(k, i) ? 'checked' : '') + ' ' + (isClosed(k, i) || !dayMenu(k, i).some(x => x.meal === 'Lunch') ? 'disabled' : '') + ' onchange="planQuote(' + k.id + ')"> ' + longDays[i] + (isClosed(k, i) ? ' · Closed' : '') + '</label>').join('') + '</div><div class="notice" id="planQuote"></div><button class="primary full" onclick="updatePlan(' + id + ')">Save changes</button>'); planQuote(k.id) }
+        function updatePlan(id) { let p = S.plans.find(x => x.id === id), v = planSelection(K(p.kid)); if (!v.days.length) { toast('Keep at least one day or cancel the plan'); return } Object.assign(p, v); save(); closeModal(); render(); toast('Meal days updated') }
+        function removePlan(id) { S.plans = S.plans.filter(x => x.id !== id); save(); render(); toast('Meal plan cancelled') }
+        function rewards() { return '<div class="page"><div class="section-head"><div><h1>Campus rewards</h1><p class="muted">Make everyday meals more rewarding.</p></div></div><div class="hero" style="min-height:220px;background:#e8f0dd;grid-template-columns:1fr"><div class="hero-copy"><span class="badge">Your available balance</span><h1>' + S.points + ' points</h1><p>Earn 1 point for every ₹10 spent on delivered demo orders. Lakshmi’s Tiffin Box earns double points.</p><button class="primary" onclick="navigate(\'home\')">Find meals and earn</button></div></div><div class="grid"><div class="card card-body"><span class="badge orange">Redeem in cart</span><h3>₹10 meal voucher</h3><p>100 points · Apply at checkout</p><button class="outline full" ' + (S.points < 100 ? 'disabled' : '') + ' onclick="S.reward=true;save();cartModal()">Use points</button></div><div class="card card-body"><span class="badge">Kitchen offer</span><h3>₹15 off</h3><p>Selected kitchens · On ₹149 or more</p><button class="outline full" onclick="navigate(\'home\')">Explore kitchens</button></div><div class="card card-body"><span class="badge">2× loyalty points</span><h3>Lakshmi&rsquo;s Tiffin Box</h3><p>Earn twice the points on completed orders</p><button class="outline full" onclick="navigate(\'kitchen\',2)">View menu</button></div></div></div>' }
+        function metric(label, value) { return '<div class="metric"><span class="muted small">' + label + '</span><strong>' + value + '</strong></div>' }
+        function dashboard() { return S.session.role === 'cook' ? cookDash() : adminDash() }
+        function cookDash() { let k = K(S.session.kid), o = S.orders.filter(x => x.kid === k.id), completed = o.filter(x => x.status === 'Delivered'), m = dayMenu(k, dashDay); return '<div class="page dashboard"><div class="section-head"><div><h1>' + esc(k.name) + '</h1><p class="muted">Cook workspace · Manage your weekly menu and orders</p></div><span class="badge ' + (k.verified ? '' : 'orange') + '">' + (k.verified ? 'Demo verified' : 'Awaiting approval') + '</span></div><div class="metrics">' + metric('New orders', o.filter(x => x.status === 'Placed').length) + metric('In progress', o.filter(x => ['Accepted', 'Preparing', 'Ready'].includes(x.status)).length) + metric('Delivered', completed.length) + metric('Demo gross sales', money(completed.reduce((a, x) => a + x.total, 0))) + '</div><div class="dash-cols"><div class="panel"><h2>Orders</h2><p class="muted small">Advance the simulated order as you prepare and fulfill it.</p>' + (o.length ? o.map(x => '<div class="review"><div class="row between"><b>' + x.id + ' · ' + esc(x.name) + '</b><span class="badge">' + x.status + '</span></div><p>' + x.items.map(i => esc(D(i.id).name) + ' × ' + i.qty).join(', ') + '</p><p class="small muted">' + longDays[x.day] + ' · ' + esc(x.slot) + ' · ' + esc(x.addr) + '</p>' + (['Placed', 'Accepted', 'Preparing', 'Ready'].includes(x.status) ? '<button class="primary" onclick="advance(\'' + x.id + '\')">' + ({ Placed: 'Accept order', Accepted: 'Start preparing', Preparing: 'Mark ready', Ready: 'Mark delivered' }[x.status]) + '</button>' : '') + '</div>').join('') : '<div class="empty">No orders yet. Place a student demo order first.</div>') + '</div><div class="panel"><h2>Weekly availability</h2><p class="muted small">Set leave days. Customers cannot order from closed days.</p>' + days.map((d, i) => '<div class="cart-row"><b>' + longDays[i] + '</b><button class="outline" onclick="toggleClosed(' + k.id + ',' + i + ')">' + (isClosed(k, i) ? 'Closed · Reopen' : 'Open · Mark closed') + '</button></div>').join('') + '</div></div><div class="panel"><div class="row between"><h2>Daily menu and capacity</h2><select class="select" onchange="dashDay=Number(this.value);render()">' + days.map((d, i) => '<option value="' + i + '" ' + (i === dashDay ? 'selected' : '') + '>' + longDays[i] + '</option>').join('') + '</select></div><p class="muted small">Set dishes for the selected day and control batch size.</p><div class="notice small">' + longDays[dashDay] + ' · ' + (isClosed(k, dashDay) ? 'Kitchen closed' : 'Kitchen open') + '</div><div class="table"><table><thead><tr><th>Show on menu</th><th>Dish</th><th>Price</th><th>Daily capacity</th><th>Available portions</th><th>Action</th></tr></thead><tbody>' + k.ids.map(id => { let d = D(id); return '<tr><td><input type="checkbox" ' + (m.some(x => x.id === id) ? 'checked' : '') + ' onchange="toggleMenu(' + k.id + ',' + id + ',this.checked)"></td><td>' + esc(d.name) + '</td><td>' + money(d.price) + '</td><td>' + d.capacity + '</td><td>' + available(d, k, dashDay) + '</td><td><button class="outline" onclick="editDish(' + id + ')">Edit</button></td></tr>' }).join('') + '</tbody></table></div></div></div>' }
+        function toggleClosed(id, d) { let k = K(id); if (!k.closed.includes(d) && S.orders.some(o => o.kid === id && o.day === d && !['Delivered', 'Cancelled'].includes(o.status))) { toast('Complete existing orders before closing this day'); return } if (k.closed.includes(d)) k.closed = k.closed.filter(x => x !== d); else k.closed.push(d); save(); render(); toast('Availability updated') }
+        function toggleMenu(id, dish, checked) { let k = K(id), m = dayMenu(k, dashDay).map(x => x.id); S.menus[id + '-' + dashDay] = checked ? [...new Set([...m, dish])] : m.filter(x => x !== dish); save(); render() }
+        function editDish(id) { let d = D(id); modal('Edit ' + d.name, '<div class="field"><label for="price">Price (₹)</label><input id="price" type="number" min="1" value="' + d.price + '"></div><div class="field"><label for="cap">Portions per day</label><input id="cap" type="number" min="0" value="' + d.capacity + '"></div><button class="primary full" onclick="saveDish(' + id + ')">Save menu item</button>') }
+        function saveDish(id) { let p = Number($('#price').value), c = Number($('#cap').value); if (!Number.isInteger(p) || p < 1 || !Number.isInteger(c) || c < 0) { toast('Enter valid price and capacity'); return } Object.assign(D(id), { price: p, capacity: c }); save(); closeModal(); render(); toast('Dish updated') }
+        function advance(id) { let o = S.orders.find(x => x.id === id); if (o.kid !== S.session.kid) return; let seq = ['Placed', 'Accepted', 'Preparing', 'Ready', 'Delivered']; o.status = seq[seq.indexOf(o.status) + 1] || o.status; if (o.status === 'Delivered' && !o.earned) { o.earned = Math.floor(o.total / 10) * (K(o.kid).id === 2 ? 2 : 1); S.points += o.earned } save(); render(); toast('Order updated to ' + o.status) }
+        function adminDash() { let o = S.orders, done = o.filter(x => x.status === 'Delivered'), gross = done.reduce((a, x) => a + x.items.reduce((sum, i) => sum + i.price * i.qty, 0), 0), pending = S.kitchens.filter(k => !k.verified).length; return '<div class="page dashboard"><div class="section-head"><div><h1>Pilot dashboard</h1><p class="muted">Admin workspace · Coimbatore campus cluster</p></div><span class="badge orange">Simulated activity</span></div><div class="metrics">' + metric('Approved kitchens', S.kitchens.length - pending) + metric('Completed orders', done.length) + metric('Food order GMV', money(gross)) + metric('Illustrative commission (15%)', money(gross * .15)) + '</div><div class="panel"><h2>Kitchen approval</h2><p class="muted small">Illustrative verification workflow — actual identity, food-business compliance and safety checks must be completed before onboarding.</p><div class="table"><table><thead><tr><th>Kitchen</th><th>Area</th><th>Verification</th><th>Action</th></tr></thead><tbody>' + S.kitchens.map(k => '<tr><td><b>' + esc(k.name) + '</b></td><td>' + esc(k.area) + '</td><td><span class="badge ' + (k.verified ? '' : 'orange') + '">' + (k.verified ? 'Approved' : 'Pending') + '</span></td><td><button class="outline" onclick="verifyModal(' + k.id + ')">' + (k.verified ? 'Review / suspend' : 'Review submission') + '</button></td></tr>').join('') + '</tbody></table></div></div><div class="dash-cols"><div class="panel"><h2>Order monitoring</h2><p class="muted small">Live simulated activity across the demo.</p>' + (o.length ? o.map(x => '<div class="cart-row"><div><b>' + x.id + '</b><p class="small muted">' + esc(K(x.kid).name) + ' · ' + money(x.total) + '</p></div><span class="badge">' + x.status + '</span></div>').join('') : '<div class="empty">No demo orders placed.</div>') + '</div><div class="panel"><h2>Pilot outcomes</h2><div class="cart-row"><span>Fulfilment rate</span><b>' + (o.length ? Math.round(done.length / o.length * 100) + '%' : '—') + '</b></div><div class="cart-row"><span>Cancellation rate</span><b>' + (o.length ? Math.round(o.filter(x => x.status === 'Cancelled').length / o.length * 100) + '%' : '—') + '</b></div><div class="cart-row"><span>Average food order value</span><b>' + (!done.length ? '—' : money(gross / done.length)) + '</b></div><div class="cart-row"><span>Active meal plans</span><b>' + S.plans.filter(p => !p.paused).length + '</b></div><div class="cart-row"><span>Customer reviews submitted</span><b>' + S.reviews.length + '</b></div><p class="tiny muted">Revenue is illustrative, before fulfilment, discounts, refunds and other operating costs.</p></div></div></div>' }
+        function verifyModal(id) { let k = K(id); modal('Review kitchen', '<h3>' + esc(k.name) + '</h3><p class="muted small">Demo onboarding checklist (no actual documents collected).</p>' + (k.verified ? '<button class="outline full" onclick="verify(' + id + ',false)">Suspend demo listing</button>' : '<div class="field"><label><input type="checkbox" class="check"> Identity and address reviewed (demo)</label><label><input type="checkbox" class="check"> Applicable food-business documents reviewed (demo)</label><label><input type="checkbox" class="check"> Hygiene and capacity reviewed (demo)</label></div><button class="primary full" onclick="verify(' + id + ',true)">Approve demo listing</button>')) }
+        function verify(id, state) { if (state && [...document.querySelectorAll('.check')].some(c => !c.checked)) { toast('Complete all demo checks first'); return } K(id).verified = state; save(); closeModal(); render(); toast(state ? 'Listing approved' : 'Listing suspended') }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal() });
+        window.addEventListener('hashchange', () => { let [p, id] = location.hash.slice(1).split('/'); if (['home', 'kitchen', 'plans', 'orders', 'rewards', 'dashboard'].includes(p) && customer() && p !== 'dashboard' && (p !== 'kitchen' || K(id))) { page = p; if (id) kid = Number(id); render() } });
+        let [requested, rid] = location.hash.slice(1).split('/'); if (customer() && ['home', 'kitchen', 'plans', 'orders', 'rewards'].includes(requested) && (requested !== 'kitchen' || K(rid))) { page = requested; if (rid) kid = Number(rid) } render();
+    </script>
+    <script src="/swiggy-ui.js"></script>
+</body>
+
+</html>
