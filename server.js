@@ -227,6 +227,6 @@ app.get("/api/swiggy/dishes", async (req, res) => {
     }
 });
 
-app.listen(PORT, "localhost", () => {
-    console.log(`HomeBites running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`HomeBites running on port ${PORT}`);
 });
